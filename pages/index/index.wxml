@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="header">
+    <text class="title">商品条形码扫描</text>
+    <text class="subtitle">快速识别商品信息</text>
+  </view>
+
+  <view class="action-area">
+    <button class="scan-btn" bindtap="onTapScan">
+      <icon type="search" size="24" color="#fff" class="btn-icon"/>
+      <text>开始扫码</text>
+    </button>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">Copyright © 2026 Barcode Scanner</text>
+  </view>
+</view>

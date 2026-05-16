@@ -1,0 +1,57 @@
+<view class="container">
+  <!-- Scanner Area (Top 1/3) -->
+  <view class="camera-wrapper">
+    <camera 
+      mode="scanCode" 
+      device-position="back"
+      flash="off"
+      bindscancode="onScanCode"
+      binderror="onCameraError"
+      bindinitdone="onCameraInit"
+      class="scanner"
+    ></camera>
+    <view class="scan-overlay">
+      <view class="scan-box">
+        <view class="corner top-left"></view>
+        <view class="corner top-right"></view>
+        <view class="corner bottom-left"></view>
+        <view class="corner bottom-right"></view>
+        <view class="scanner-laser"></view>
+      </view>
+      <text class="scan-tip">将条形码放入框内</text>
+      <!-- DEBUG LOG -->
+      <view class="debug-log">
+        <text>{{debugLog}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Result Area (Bottom 2/3) -->
+  <view class="result-wrapper">
+    <view class="result-header">
+      <text class="result-title">扫描结果</text>
+    </view>
+    
+    <view class="result-content {{scanSuccess ? 'has-result' : ''}}">
+      <block wx:if="{{scanSuccess}}">
+        <icon type="success" size="60" color="#07c160" class="result-icon"/>
+        <text class="result-code">{{barcode}}</text>
+        <text class="result-label">条形码/二维码</text>
+      </block>
+      <block wx:else>
+        <text class="placeholder-text">等待扫描...</text>
+        <button class="manual-btn" bindtap="onSimulateScan" type="default" size="mini" style="margin-top: 20rpx;">模拟扫码 (测试用)</button>
+      </block>
+    </view>
+
+    <view class="action-buttons" wx:if="{{scanSuccess}}">
+      <button class="rescan-btn" bindtap="onRescan">重新扫描</button>
+    </view>
+  </view>
+
+  <!-- Custom Toast -->
+  <view class="custom-toast {{toast.visible ? 'show' : ''}} {{toast.type}}">
+    <icon type="{{toast.type === 'success' ? 'success' : 'warn'}}" size="24" color="#fff" />
+    <text class="toast-text">{{toast.message}}</text>
+  </view>
+</view>
